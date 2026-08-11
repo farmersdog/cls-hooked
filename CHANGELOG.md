@@ -1,6 +1,6 @@
 # `cls-hooked` Changelog
 
-## v5.0.0
+## v5.0.0 (beta.1)
 
 **Internals rewritten from `async_hooks` to `AsyncLocalStorage`.** The
 `async_hooks` module is unstable and unmaintained; `AsyncLocalStorage` is the
