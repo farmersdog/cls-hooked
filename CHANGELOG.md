@@ -1,6 +1,6 @@
 # `cls-hooked` Changelog
 
-## v5.0.0 (beta.1)
+## v5.0.0
 
 **Internals rewritten from `async_hooks` to `AsyncLocalStorage`.** The
 `async_hooks` module is unstable and unmaintained; `AsyncLocalStorage` is the
@@ -119,6 +119,19 @@ safely bind the same emitter. Minor observable differences:
   has no `"type"` field.
 - All devDependencies updated to latest; `@types/tap` removed (`tap` v21
   ships its own types). `npm audit`: 0 vulnerabilities.
+- Dependency updates are automated with Dependabot
+  ([`.github/dependabot.yml`](./.github/dependabot.yml)), covering npm
+  devDependencies and GitHub Actions on a weekly schedule.
+- `@types/node` is deliberately pinned to the `^22` line to match the
+  `engines.node >= 22` floor, so the build fails if the source reaches for an
+  API that does not exist on the oldest supported Node.
+- TypeScript stays on the 6.x line: TypeScript 7's native compiler no longer
+  exposes the legacy JS compiler API (`ts.sys`) that tap's TypeScript loader
+  (`@tapjs/typescript` -> `@isaacs/ts-node-temp-fork-for-pr-2009`) relies on,
+  so the whole `.ts` test suite fails to load under it. TS 7 otherwise
+  type-checks the project clean and emits byte-identical `.js`/`.d.ts` (only
+  sourcemap mappings differ), so the upgrade can land as soon as tap supports
+  it.
 
 ## v4.5.0
 

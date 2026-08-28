@@ -1,0 +1,58 @@
+version: 2
+
+updates:
+  # The package has zero runtime dependencies, so everything here is a
+  # devDependency: toolchain (typescript, oxlint, oxfmt), test runner (tap),
+  # and type packages.
+  - package-ecosystem: npm
+    directory: /
+    schedule:
+      interval: weekly
+      day: monday
+    open-pull-requests-limit: 5
+    versioning-strategy: increase
+    labels:
+      - dependencies
+    commit-message:
+      prefix: chore
+      include: scope
+    groups:
+      # Routine in-range bumps land as a single PR; CI (lint, format, test on
+      # Node 22/24/26, compile, type-declaration tests) is the gate.
+      dev-minor-and-patch:
+        dependency-type: development
+        update-types:
+          - minor
+          - patch
+    ignore:
+      # Pinned to the `engines.node >= 22` floor on purpose: type-checking
+      # against the oldest supported Node is what stops the source from
+      # reaching for an API that isn't there at runtime. Bump this line only
+      # together with `engines.node`.
+      - dependency-name: "@types/node"
+        update-types:
+          - version-update:semver-major
+      # TypeScript 7's native compiler dropped the legacy JS compiler API
+      # (`ts.sys`) that tap's TypeScript loader (`@tapjs/typescript` ->
+      # `@isaacs/ts-node-temp-fork-for-pr-2009`) loads `.ts` tests through, so
+      # the entire test suite fails to start under it. TS 7 does type-check
+      # this project clean and emits byte-identical `.js`/`.d.ts`. Drop this
+      # entry once tap ships a loader that works with TS 7.
+      - dependency-name: typescript
+        update-types:
+          - version-update:semver-major
+
+  - package-ecosystem: github-actions
+    directory: /
+    schedule:
+      interval: weekly
+      day: monday
+    labels:
+      - dependencies
+      - github-actions
+    commit-message:
+      prefix: ci
+    groups:
+      actions:
+        patterns:
+          - "*"
