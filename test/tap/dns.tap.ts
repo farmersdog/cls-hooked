@@ -98,7 +98,6 @@ test("continuation-local state with MakeCallback and DNS module", function (t) {
         namespace.set("test", 212);
         t.equal(namespace.get("test"), 212, "state has been mutated");
 
-        // master used developers.google.com, which no longer has a CNAME
         dns.resolveCname("www.github.com", function (err, addresses) {
           t.notOk(err, "lookup succeeded");
           t.ok(addresses.length > 0, "some results were found");
@@ -179,7 +178,6 @@ test("continuation-local state with MakeCallback and DNS module", function (t) {
         namespace.set("test", 9000);
         t.equal(namespace.get("test"), 9000, "state has been mutated");
 
-        // master used _xmpp-server._tcp.google.com, which no longer exists
         dns.resolveSrv("_imaps._tcp.gmail.com", function (err, addresses) {
           t.notOk(err, "lookup succeeded");
           t.ok(addresses.length > 0, "some results were found");
